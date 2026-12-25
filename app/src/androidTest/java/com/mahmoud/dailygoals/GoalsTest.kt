@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.ParcelFileDescriptor
 import android.view.View
-import android.view.ViewGroup
 import android.widget.GridView
 import android.widget.TextView
 import androidx.room.Room
@@ -71,19 +70,12 @@ class GoalsTest {
                 scenario.onActivity { grid = it.widget.findViewById(R.id.goal_grid) }
                 grid?.let { g -> g.childCount > 0 && g.getChildAt(0).findViewById<TextView>(R.id.row_title) != null } == true
             }
-            scenario.onActivity {
-                val row = (grid!!.getChildAt(0) as ViewGroup).findViewById<View>(R.id.row_root)
-                assertTrue("row is not clickable", row.performClick())
-            }
+            scenario.onActivity { tapFirstRow(it) }
             waitFor("goal checked from widget") { runBlocking { repo.sync().first().done } }
             Thread.sleep(2000)
             scenario.onActivity { save(it.widget, "widget.png") }
 
-            scenario.onActivity {
-                val row = (it.widget.findViewById<GridView>(R.id.goal_grid).getChildAt(0) as ViewGroup)
-                    .findViewById<View>(R.id.row_root)
-                row.performClick()
-            }
+            scenario.onActivity { tapFirstRow(it) }
             waitFor("goal unchecked from widget") { runBlocking { !repo.sync().first().done } }
         }
 
@@ -91,6 +83,12 @@ class GoalsTest {
             Thread.sleep(4000)
             write(instrumentation.uiAutomation.takeScreenshot(), "app.png")
         }
+    }
+
+    /** ضغطة على صف داخل قائمة الويدجت كما تنفذها الشاشة الرئيسية. */
+    private fun tapFirstRow(activity: WidgetHostActivity) {
+        val grid = activity.widget.findViewById<GridView>(R.id.goal_grid)
+        assertTrue("row is not clickable", grid.performItemClick(grid.getChildAt(0), 0, grid.adapter.getItemId(0)))
     }
 
     private fun save(view: View, name: String) {
