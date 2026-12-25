@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أهدافي اليومية</string>
+    <string name="widget_label">أهداف اليوم</string>
+    <string name="widget_title">أهداف اليوم</string>
+    <string name="widget_empty">لا توجد أهداف لليوم — اضغط للإضافة</string>
+    <string name="widget_description">أهدافك اليومية مع مربعات إنجاز تعمل من الشاشة الرئيسية</string>
+    <string name="sample_goal">١. الهدف الأول</string>
+</resources>

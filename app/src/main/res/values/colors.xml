@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cream">#FFF8EDDA</color>
+    <color name="cream_border">#FFE6D5B5</color>
+    <color name="brown">#FF4A3222</color>
+    <color name="brown_soft">#FF86705C</color>
+    <color name="olive">#FF6B7D3A</color>
+    <color name="ornament">#22906C3C</color>
+    <color name="track">#FFEBDDC2</color>
+</resources>
