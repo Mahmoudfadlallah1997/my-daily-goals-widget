@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -74,18 +75,17 @@ fun GoalsScreen(
                             Switch(
                                 checked = goal.repeatDaily,
                                 onCheckedChange = { repeat -> act { repo.edit(goal.id, goal.title, repeat) } },
+                                modifier = Modifier.padding(start = 8.dp).scale(0.75f),
                             )
                             Text(
-                                if (goal.repeatDaily) " يومي"
-                                else " " + LocalDate.parse(goal.date).let { if (it == today) "اليوم فقط" else it.arabicDate() },
+                                if (goal.repeatDaily) "يومي"
+                                else LocalDate.parse(goal.date).let { if (it == today) "اليوم فقط" else it.arabicDate() },
                                 Modifier.weight(1f), fontSize = 12.sp,
                             )
-                        }
-                        Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                            TextButton(enabled = index > 0, onClick = { act { repo.move(goal.id, -1) } }) { Text("▲") }
-                            TextButton(enabled = index < goals.lastIndex, onClick = { act { repo.move(goal.id, 1) } }) { Text("▼") }
-                            TextButton(onClick = { editing = goal }) { Text("تعديل") }
-                            TextButton(onClick = { deleting = goal }) { Text("حذف") }
+                            SmallAction("▲", index > 0) { act { repo.move(goal.id, -1) } }
+                            SmallAction("▼", index < goals.lastIndex) { act { repo.move(goal.id, 1) } }
+                            SmallAction("تعديل") { editing = goal }
+                            SmallAction("حذف") { deleting = goal }
                         }
                     }
                 }
@@ -119,6 +119,15 @@ fun GoalsScreen(
         )
     }
 }
+
+@Composable
+private fun SmallAction(label: String, enabled: Boolean = true, onClick: () -> Unit) =
+    TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        contentPadding = PaddingValues(horizontal = 6.dp),
+        modifier = Modifier.defaultMinSize(minWidth = 40.dp),
+    ) { Text(label) }
 
 @Composable
 private fun GoalDialog(
